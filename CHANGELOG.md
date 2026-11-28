@@ -11,6 +11,12 @@ All notable changes to this project are documented in this file. The format foll
 - The npm package is `@mismi/sqlite-mcp-server`, under the `@mismi` scope; the executable it
   installs stays `sqlite-mcp-server`.
 
+### Security
+
+- `glob` and `minimatch` are overridden to their patched releases (`^14.0.6`, `^11.0.9`), so the
+  development tree no longer resolves the versions that `c8`'s `test-exclude` would otherwise
+  pull in.
+
 ## [1.0.0] - 2026-11-27
 
 First release.
