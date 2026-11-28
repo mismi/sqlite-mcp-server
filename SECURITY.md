@@ -11,6 +11,29 @@
 land on `main`, which is the only branch that receives them, and reach users through a version tag.
 The supported runtimes are Node.js 22.16+ and Bun 1.2+.
 
+## Merge gate
+
+`main` requires eleven status checks on an up-to-date branch, and the rule applies to admins too. A
+repository ruleset blocks the merge while CodeQL reports a security alert of `medium` or higher, and
+another ruleset lets only an admin create a `v*` tag, so a release tag cannot come from a lower role;
+publishing then waits on the `npm` environment.
+
+What is deliberately **not** required is an approving review. This repository has a single
+maintainer, and GitHub does not let anyone approve their own pull request: a required approval would
+block every merge, including the maintainer's own, without adding a second reader. The two OpenSSF
+Scorecard checks that measure this posture are dismissed as accepted rather than left open without
+explanation:
+
+- `Code-Review` scores 0 because no changeset carries an outside approval. The only thing that would
+  move it is a second maintainer with write access; until then the eleven required checks and the
+  CodeQL ruleset are the gate.
+- `Maintained` scores 0 because the repository is younger than the 90 days the check measures. It
+  resolves with the calendar and needs no action.
+
+Accepting these is a statement about a solo project, not a claim that review is unnecessary: the day
+a second maintainer joins, requiring one approval becomes the right setting, and both alerts are
+worth re-reading then.
+
 ## Reporting a vulnerability
 
 Use GitHub's private vulnerability reporting:
