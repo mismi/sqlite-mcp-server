@@ -118,8 +118,15 @@ export function stripComments(sql: string): string {
 }
 
 export function leadingKeyword(statement: string): string {
-  const withoutLeadingComments = statement.replace(/^\s*(\/\*[\s\S]*?\*\/|--[^\n]*)\s*/g, "");
-  return /^[A-Za-z]+/.exec(withoutLeadingComments)?.[0].toUpperCase() ?? "";
+  // Every leading comment is stripped, not just the first: a `replace` with a global flag only
+  // matches `^` once, so `/* a */ -- b\nSELECT 1` used to keep its second comment and report no
+  // keyword at all, which refused a perfectly valid read.
+  let withoutLeadingComments = statement;
+  for (;;) {
+    const next = withoutLeadingComments.replace(/^\s*(\/\*[\s\S]*?\*\/|--[^\n]*)\s*/, "");
+    if (next === withoutLeadingComments) return /^[A-Za-z]+/.exec(next)?.[0].toUpperCase() ?? "";
+    withoutLeadingComments = next;
+  }
 }
 
 // ---------------------------------------------------------------------------

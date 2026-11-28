@@ -11,6 +11,12 @@ All notable changes to this project are documented in this file. The format foll
 - The npm package is `@mismi/sqlite-mcp-server`, under the `@mismi` scope; the executable it
   installs stays `sqlite-mcp-server`.
 
+### Fixed
+
+- A query preceded by more than one comment (`/* note */ -- note` then `SELECT`) was refused with
+  `This tool only runs read-only queries, but the statement starts with "?"`, because only the
+  first leading comment was stripped before the keyword was read.
+
 ### Security
 
 - `glob` and `minimatch` are overridden to their patched releases (`^14.0.6`, `^11.0.9`), so the
