@@ -4,12 +4,12 @@
 
 | Version | Supported |
 |---|---|
-| `1.0.x` | yes |
-| `< 1.0` | no |
+| `1.1.x` | yes |
+| `< 1.1` | no |
 
-`v1.0.0` is the first tagged release, published from `@mismi/sqlite-mcp-server`. Fixes land on
-`main`, which is the only branch that receives them, and reach users through a version tag. The
-supported runtimes are Node.js 22.16+ and Bun 1.2+.
+`v1.1.0` is the current version of `@mismi/sqlite-mcp-server`, and `v1.0.0` was the first tag. Fixes
+land on `main`, which is the only branch that receives them, and reach users through a version tag.
+The supported runtimes are Node.js 22.16+ and Bun 1.2+.
 
 ## Reporting a vulnerability
 

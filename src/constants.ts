@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const SERVER_NAME = "sqlite-mcp-server";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.1.0";
 
 /** Default database used when SQLITE_DB_PATH is not set. */
 export const DEFAULT_DB_PATH = resolve(PACKAGE_ROOT, "data", "demo.db");
