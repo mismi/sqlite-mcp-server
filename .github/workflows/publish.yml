@@ -64,6 +64,30 @@ jobs:
       - name: Pack the tarball npm would publish
         run: npm pack --pack-destination "$RUNNER_TEMP"
 
+      # `files` is a promise, not a check: an entry left out of the list disappears from the archive
+      # without an error, which is how 1.1.0 was packed without SECURITY.md or CHANGELOG.md. The two
+      # documents a consumer is told to read are required here, by exact path, so a gap is a red run
+      # on the tag instead of a version that ships incomplete.
+      - name: Require the policy and the readme in the tarball
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          tarball="$RUNNER_TEMP/mismi-sqlite-mcp-server-${version}.tgz"
+          test -f "$tarball" || { echo "::error::npm pack did not produce $tarball"; exit 1; }
+          entries="$(tar -tzf "$tarball")"
+
+          missing=0
+          for name in SECURITY.md README.md; do
+            if grep -qx "package/${name}" <<< "$entries"; then
+              echo "present: package/${name}"
+            else
+              echo "::error::package/${name} is missing from the tarball; add it to the files list in package.json"
+              missing=1
+            fi
+          done
+          test "$missing" -eq 0
+          echo "tarball verified: $(printf '%s\n' "$entries" | wc -l) entries"
+
       - name: Install the tarball and drive its binary
         run: |
           set -euo pipefail
