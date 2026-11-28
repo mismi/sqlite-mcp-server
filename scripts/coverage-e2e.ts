@@ -53,7 +53,11 @@ export interface Floor {
 
 /** End-to-end floors: the entry point, then the modules its startup and rendering paths live in. */
 export const FLOORS: Floor[] = [
-  // Measured at 60/60 lines and 9/11 branches. 90 % keeps six lines of slack, 75 % one branch.
+  // Measured at 60/60 lines and 9/11 branches. Both uncovered branches are out of the smoke's
+  // reach: the `?? 3000` default of PORT (the smoke always passes a free port, since a hard-wired
+  // 3000 would collide) and the `String(error)` arm of the startup report (node:sqlite and node:fs
+  // only throw Error instances). 9/11 is the ceiling, so 75 % keeps six lines of slack while still
+  // failing at 8/11 (72.73 %) and tolerating a runtime that counts one extra branch of its own.
   { include: "dist/index.js", lines: 90, branches: 75 },
   // Measured at 362/383 lines (94.52 %) and 94/113 branches (83.19 %): the smoke now drives the
   // pagination, view and guard paths. 90 % keeps about 17 lines, 80 % about four branches.
