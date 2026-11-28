@@ -26,7 +26,9 @@
     "sqlite-mcp-server": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.check.json && tsc",
