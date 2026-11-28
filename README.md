@@ -235,6 +235,16 @@ measured (`60/60`): the stdio path from the smoke, the missing-database startup,
 including its `SIGTERM`/`SIGINT` shutdown. At 90 %, up to six lines can move or be temporarily
 uncovered by a refactor without failing CI, while a whole branch left unexercised still does.
 
+**Why 75 % of the entry point's branches.** The same run measures 9 of the 11 V8 branches. The two
+that stay uncovered are out of the smoke's reach rather than untested. The first is the `?? 3000`
+default of `PORT`: covering it means starting the HTTP child without `PORT`, and the smoke
+deliberately passes a free port because a hard-wired 3000 would collide with whatever else listens
+there. The second is the `String(error)` arm of the startup report: `node:sqlite` and `node:fs` only
+throw `Error` instances, so the non-`Error` side cannot happen through the real server. 9/11
+(81.82 %) is therefore the ceiling. 75 % is the floor that keeps it meaningful: 8/11 (72.73 %)
+still fails, and the ~7 points below the measurement absorb a runtime that counts an extra branch
+of its own (12 branches would sit at exactly 75 %).
+
 **Why 90 % on `src/db.ts`, and 80 % of its branches.** The missing-database start and the HTTP
 shutdown drive the module's startup paths, which is why it is measured end to end at all. Once the
 smoke reached the pagination, view and guard paths — paged listings and queries, a view with no
