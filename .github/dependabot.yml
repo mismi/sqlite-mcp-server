@@ -1,5 +1,5 @@
 # Automatic version updates. Dependencies are grouped so a bump arrives as one pull request per
-# kind rather than one per package, which keeps the nine required checks meaningful: a single run
+# kind rather than one per package, which keeps the eleven required checks meaningful: a single run
 # proves the set still works together. Daily checks only change how soon a release is noticed: the
 # groups still produce one pull request per kind, capped by open-pull-requests-limit, but a new
 # version surfaces within a day and an open pull request is rebased the next day instead of next week.

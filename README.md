@@ -349,9 +349,10 @@ Three more workflows cover what `ci.yml` does not, all pinned the same way:
 
 They are complementary rather than redundant: `gitleaks` looks for committed secrets, CodeQL for
 tainted data flows, dependency review for vulnerable versions coming in, and Scorecard for the
-repository's settings, which no code scan can see. Their job names are not part of the required
-checks: a scorecard dip is a signal, not a merge blocker, while a CodeQL error or a vulnerable
-dependency still shows as a red check on the pull request.
+repository's settings, which no code scan can see. `dependency-review` is one of the eleven required
+checks, so a vulnerable dependency blocks the merge; the CodeQL and Scorecard job names are not, so
+a scorecard dip stays a signal rather than a merge blocker, and a CodeQL error shows as a red check
+on the pull request.
 
 ## Evaluations
 
