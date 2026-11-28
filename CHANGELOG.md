@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Changed
 
 - The npm package is `@mismi/sqlite-mcp-server`, under the `@mismi` scope; the executable it
@@ -64,5 +66,6 @@ First release.
   end-to-end coverage from V8 dumps merged by c8, gated per file on lines **and** branches.
 - `coverage-unit` and `coverage-e2e` artefacts published on every run.
 
-[Unreleased]: https://github.com/mismi/sqlite-mcp-server/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mismi/sqlite-mcp-server/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/mismi/sqlite-mcp-server/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mismi/sqlite-mcp-server/releases/tag/v1.0.0
