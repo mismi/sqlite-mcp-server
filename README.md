@@ -149,6 +149,15 @@ Report a vulnerability privately through GitHub's Security Advisories; [SECURITY
 describes what is in scope and what is accepted by design. Secret scanning and push protection are
 enabled on the repository, and it holds no environment files.
 
+## Contributing
+
+A bug or an idea goes to the [issue tracker](https://github.com/mismi/sqlite-mcp-server/issues), one
+issue per problem, with the tool call or command that shows it. [CONTRIBUTING.md](CONTRIBUTING.md)
+describes the rest: how to build and test a change, what a pull request has to pass, and what a merge
+looks like here.
+
+A security problem is not an issue — it goes through the private channel in [SECURITY.md](SECURITY.md).
+
 ## Development
 
 ```bash
