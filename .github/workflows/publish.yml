@@ -57,6 +57,37 @@ jobs:
             exit 1
           fi
 
+      # npm publishes the tarball built from `files`, not the checkout: an entry missing from that
+      # list, a `bin` pointing at nothing, or a dependency absent from the manifest only shows up in
+      # what the registry actually serves. Packing and installing it elsewhere exercises the release
+      # the way a consumer gets it, while a failure is still a broken run instead of a broken version.
+      - name: Pack the tarball npm would publish
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Install the tarball and drive its binary
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          tarball="$RUNNER_TEMP/mismi-sqlite-mcp-server-${version}.tgz"
+          test -f "$tarball" || { echo "::error::npm pack did not produce $tarball"; exit 1; }
+
+          work="$(mktemp -d)"
+          cd "$work"
+          npm init --yes > /dev/null
+          npm install --no-audit --no-fund "$tarball" > /dev/null
+
+          bin="node_modules/.bin/sqlite-mcp-server"
+          test -e "$bin" || { echo "::error::the installed package exposes no sqlite-mcp-server bin"; exit 1; }
+
+          # The server speaks stdio, so one initialize request and a closed stdin both prove the
+          # published dependency tree loads and let the process exit: no database is involved.
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"pack-smoke","version":"1.0.0"}}}' > request.jsonl
+          SQLITE_DB_PATH="$work/absent.db" timeout 30 "$bin" < request.jsonl > response.txt 2>&1 || true
+          cat response.txt
+          grep -q '"serverInfo"' response.txt || { echo "::error::the installed binary did not answer initialize"; exit 1; }
+          grep -q "\"version\":\"${version}\"" response.txt || { echo "::error::the installed binary did not report version ${version}"; exit 1; }
+          echo "packed ${tarball##*/}, installed and answered initialize as ${version}"
+
       # Fails before the publish step rather than skipping silently: a green run that published
       # nothing is worse than a red one that says why.
       - name: Refuse to publish without NPM_TOKEN
