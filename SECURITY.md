@@ -2,8 +2,14 @@
 
 ## Supported versions
 
-There are no tagged releases yet: fixes land on `main`, which is the only branch that receives them.
-The supported runtimes are Node.js 22.16+ and Bun 1.2+.
+| Version | Supported |
+|---|---|
+| `1.0.x` | yes |
+| `< 1.0` | no |
+
+`v1.0.0` is the first tagged release, published from `@mismi/sqlite-mcp-server`. Fixes land on
+`main`, which is the only branch that receives them, and reach users through a version tag. The
+supported runtimes are Node.js 22.16+ and Bun 1.2+.
 
 ## Reporting a vulnerability
 
