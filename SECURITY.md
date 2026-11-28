@@ -24,19 +24,22 @@ publishing then waits on the `npm` environment.
 
 What is deliberately **not** required is an approving review. This repository has a single
 maintainer, and GitHub does not let anyone approve their own pull request: a required approval would
-block every merge, including the maintainer's own, without adding a second reader. The two OpenSSF
-Scorecard checks that measure this posture are dismissed as accepted rather than left open without
-explanation:
+block every merge, including the maintainer's own, without adding a second reader.
 
-- `Code-Review` scores 0 because no changeset carries an outside approval. The only thing that would
-  move it is a second maintainer with write access; until then the eleven required checks and the
-  CodeQL ruleset are the gate.
-- `Maintained` scores 0 because the repository is younger than the 90 days the check measures. It
-  resolves with the calendar and needs no action.
+Four OpenSSF Scorecard findings follow from those choices. They are dismissed as accepted rather
+than left open without an explanation, because none of them can be closed without giving up
+something worth more than the point it costs.
+
+| Finding | Score | Why it stays |
+|---|---|---|
+| `Code-Review` | 0 | No changeset carries an outside approval. The only thing that would move it is a second maintainer with write access. |
+| `Branch-Protection` | 3 / 10 | The first tier is fully earned: force pushes and deletions blocked, admins included, eleven required checks on an up-to-date branch. The next three points need a required approval count above zero, which is exactly the approval a solo repository cannot give — and a pull-request rule that requires no approver earns nothing. |
+| `Maintained` | 0 | The repository is younger than the 90 days the check measures. It resolves with the calendar and needs no action. |
+| `Pinned-Dependencies` | 8 / 10 | The single warning is the `npm install` in `publish.yml`, which installs the tarball packed two steps earlier in the same job: a local artefact, not a registry range. Scorecard counts only `npm ci` or a `git+…#<sha>` URL as pinned, and `npm ci` needs a lockfile that only the flagged command can produce. The alternative is dropping the consumer smoke test, which is what catches a missing `files` entry, a broken `bin` or a version the packed binary does not report. |
 
 Accepting these is a statement about a solo project, not a claim that review is unnecessary: the day
-a second maintainer joins, requiring one approval becomes the right setting, and both alerts are
-worth re-reading then.
+a second maintainer joins, requiring one approval becomes the right setting, and all four are worth
+re-reading then.
 
 ## Reporting a vulnerability
 
