@@ -7,9 +7,13 @@
 | `1.1.x` | yes |
 | `< 1.1` | no |
 
-`v1.1.0` is the current version of `@mismi/sqlite-mcp-server`, and `v1.0.0` was the first tag. Fixes
-land on `main`, which is the only branch that receives them, and reach users through a version tag.
-The supported runtimes are Node.js 22.16+ and Bun 1.2+.
+`v1.0.0` is tagged, and `v1.1.0` is the current version on `main`. Fixes land on `main`, which is the
+only branch that receives them, and reach users through a version tag.
+
+The package is **not published on npm yet**: the name it will be published under is
+`@mismi/sqlite-mcp-server`, and until that first publication a version tag is a point in this
+repository's history, not an installable release. The supported runtimes are Node.js 22.16+ and Bun
+1.2+.
 
 ## Merge gate
 
