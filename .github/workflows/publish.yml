@@ -16,6 +16,9 @@ jobs:
     name: npm publish
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # A tag push now only queues a deployment: the job waits for a reviewer to approve it in the
+    # Actions UI, so a tag created by mistake cannot publish on its own.
+    environment: npm
     permissions:
       contents: read
       id-token: write
